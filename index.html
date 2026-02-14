@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>axcrypto · buy & sell crypto</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* (keep all your existing CSS styles here – they are identical to the previous version) */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background-color: #0c0f15; color: #e9ecf0; line-height: 1.5; }
+    :root { --bg-dark: #0c0f15; --card-bg: #1a1e26; --gold: #f0b90b; --gold-hover: #d9a308; --blue-verify: #3b82f6; --border-gray: #2c313a; --text-muted: #9ca3af; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .navbar { background-color: #11151e; padding: 16px 0; border-bottom: 1px solid #252b36; position: sticky; top: 0; z-index: 50; }
+    .nav-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #e0e4e9; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn { padding: 10px 22px; border-radius: 40px; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; font-size: 0.95rem; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: #0c0f15; }
+    .btn-gold { background: var(--gold); color: #0c0f15; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .card { background: var(--card-bg); border-radius: 28px; padding: 28px; border: 1px solid #2b313b; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5); }
+    .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .section-title i { color: var(--gold); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+    .verified-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(59,130,246,0.15); color: var(--blue-verify); padding: 4px 12px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(59,130,246,0.3); }
+    .seller-card { background: #232934; border-radius: 20px; padding: 20px; transition: 0.2s; border: 1px solid #333b47; }
+    .seller-card h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .payment-tag { background: #2f3745; padding: 4px 12px; border-radius: 30px; font-size: 0.8rem; display: inline-block; margin: 4px 4px 0 0; }
+    .phone-number { font-family: monospace; font-size: 1.2rem; background: #1b212b; padding: 6px 12px; border-radius: 30px; display: inline-block; margin: 10px 0 5px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 500; color: #cfd5e0; }
+    input, select, textarea { width: 100%; padding: 14px 18px; background: #1f2530; border: 1px solid #323b48; border-radius: 30px; color: white; font-size: 1rem; }
+    input:focus, select:focus { outline: 2px solid var(--gold); border-color: transparent; }
+    .file-input { padding: 10px 0; }
+    .rate-box { background: #272e3a; padding: 14px 20px; border-radius: 40px; display: flex; justify-content: space-between; font-weight: 600; }
+    .note { font-size: 0.9rem; color: var(--text-muted); margin-top: 12px; }
+    .note i { color: var(--gold); }
+    .admin-section { margin-top: 40px; background: #131821; border-radius: 40px; padding: 30px; border: 2px solid #f0b90b30; display: none; }
+    .admin-section.show { display: block; }
+    table { width: 100%; border-collapse: collapse; background: #1b212b; border-radius: 24px; overflow: hidden; }
+    th { background: #252e3b; padding: 15px; text-align: left; }
+    td { padding: 15px; border-bottom: 1px solid #2e3746; }
+    .support-icon { display: flex; gap: 25px; justify-content: center; margin-top: 30px; }
+    .support-icon a { color: #e0e4e9; font-size: 1.8rem; background: #232934; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; text-decoration: none; }
+    .support-icon a:hover { background: var(--gold); color: #0c0f15; }
+    footer { margin-top: 60px; padding: 30px 0; text-align: center; border-top: 1px solid #252b36; color: var(--text-muted); }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 1000; }
+    .modal.active { display: flex; }
+    .modal-content { background: #1a1e26; border-radius: 40px; max-width: 420px; width: 90%; padding: 36px; border: 1px solid var(--gold); position: relative; }
+    .google-btn { background: white; color: #333; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 40px; font-weight: 600; margin-top: 20px; border: none; width: 100%; cursor: pointer; }
+    .divider { text-align: center; margin: 20px 0 10px; color: var(--text-muted); }
+    .close-modal { position: absolute; top: 20px; right: 25px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    .close-modal:hover { color: white; }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } .nav-content { flex-direction: column; gap: 15px; } }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <div class="logo">ax<span>crypto</span></div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#buy">Buy</a>
+        <a href="#seller">Sell</a>
+        <a href="#support">Support</a>
+        <button class="btn btn-outline" id="loginBtn"><i class="fas fa-right-to-bracket"></i> Login</button>
+        <button class="btn btn-gold" id="registerBtn">Register</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero / rate info -->
+    <div style="margin: 40px 0 20px; background: linear-gradient(145deg, #1e2530, #151b24); border-radius: 48px; padding: 30px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: space-between;">
+        <div>
+          <h1 style="font-size: 2.5rem; font-weight: 700;">Buy crypto <span style="color: var(--gold);">instantly</span> with BDT</h1>
+          <p style="color: #b0bbcc; max-width: 500px;">1 USD = 130 BDT · minimum deposit $10 · verified sellers</p>
+        </div>
+        <div class="rate-box" style="min-width: 220px;">
+          <span><i class="fas fa-coins" style="color:gold;"></i> rate</span>
+          <span><strong>130 ৳ = 1 $</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUY SECTION -->
+    <section id="buy" class="card" style="scroll-margin-top: 100px;">
+      <div class="section-title"><i class="fas fa-cart-shopping"></i> Buy crypto (USD) with BDT</div>
+      
+      <!-- Seller list will be populated dynamically from database -->
+      <div id="sellerCardsContainer" style="margin-bottom: 40px;">
+        <h3 style="margin-bottom: 16px;"><i class="fas fa-users"></i> verified sellers</h3>
+        <div class="grid-3" id="sellerGrid">
+          <!-- JS will insert seller cards here -->
+        </div>
+      </div>
+
+      <!-- Buy form (now with AJAX) -->
+      <div style="background: #1b212b; border-radius: 32px; padding: 26px;">
+        <h3 style="margin-bottom: 20px;"><i class="fas fa-hand-holding-usd" style="color: var(--gold);"></i> start buying</h3>
+        <form id="buyForm" enctype="multipart/form-data">
+          <div class="grid-2">
+            <div>
+              <div class="form-group">
+                <label>1. Select seller <i class="fas fa-chevron-down"></i></label>
+                <select name="seller_phone" id="sellerSelect" required>
+                  <!-- options from JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label>2. Payment method (only from selected seller)</label>
+                <div id="paymentMethodsContainer" style="display: flex; gap: 15px; flex-wrap: wrap;"></div>
+              </div>
+              <div class="form-group">
+                <label>3. Send money to seller number</label>
+                <input type="text" id="sellerNumberDisplay" readonly style="background:#2b3341;">
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label>Amount (USD)  min $10</label>
+                <input type="number" name="usd_amount" id="usdAmount" min="10" value="20" step="1" required>
+                <div style="margin-top: 5px; color: var(--gold);">≈ <span id="bdtEquivalent">2600</span> BDT</div>
+              </div>
+              <div class="form-group">
+                <label>Reference (seller number)</label>
+                <input type="text" name="reference" id="refNumber" placeholder="enter seller number again" required>
+              </div>
+              <div class="form-group">
+                <label>Transaction ID / code</label>
+                <input type="text" name="trxid" placeholder="TrxID / PIN" required>
+              </div>
+              <div class="form-group">
+                <label>Upload screenshot</label>
+                <input type="file" name="screenshot" accept="image/*" required>
+              </div>
+              <p class="note"><i class="fas fa-hourglass-half"></i> Approval may take up to 30 minutes. You'll get $ added to wallet.</p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; padding:16px; font-size:1.2rem; margin-top:20px;">Submit buy order</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- BECOME A SELLER -->
+    <section id="seller" class="card" style="margin-top: 40px; scroll-margin-top: 100px;">
+      <div class="section-title"><i class="fas fa-store"></i> become a verified seller</div>
+      <div class="grid-2">
+        <div style="background: #1e2531; border-radius: 32px; padding: 28px;">
+          <h4 style="color: var(--gold); margin-bottom: 20px;">📋 conditions & security</h4>
+          <ul style="list-style-type: none;">
+            <li><i class="fas fa-check-circle" style="color: var(--blue-verify);"></i> Deposit 1.5 Lakh BDT (refundable security)</li>
+            <li><i class="fas fa-id-card"></i> NID photo (both sides)</li>
+            <li><i class="fas fa-passport"></i> Passport photo</li>
+            <li><i class="fas fa-phone"></i> Valid phone number (same as contact)</li>
+            <li><i class="fas fa-university"></i> Bank blank cheque photo</li>
+            <li><i class="fas fa-file-signature"></i> Contract on 01865467486</li>
+          </ul>
+          <div style="margin-top: 20px; background:#2a3340; border-radius: 30px; padding: 16px;">
+            <i class="fas fa-headset"></i> <strong>Contract helpline:</strong> 01865467486 (WhatsApp / Telegram)
+          </div>
+        </div>
+        <div style="background: #1b212b; border-radius: 32px; padding: 28px;">
+          <h4 style="margin-bottom: 20px;">apply now</h4>
+          <form id="sellerApplicationForm" enctype="multipart/form-data">
+            <div class="form-group"><input type="text" name="fullname" placeholder="Full name" required></div>
+            <div class="form-group"><input type="tel" name="phone" placeholder="Active phone number" required></div>
+            <div class="form-group"><label>NID photo</label><input type="file" name="nid" accept="image/*" required></div>
+            <div class="form-group"><label>Passport photo</label><input type="file" name="passport" accept="image/*" required></div>
+            <div class="form-group"><label>Bank cheque leaf</label><input type="file" name="cheque" accept="image/*" required></div>
+            <div class="form-group"><input type="text" name="reference" placeholder="Reference (seller contract number)" required></div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">request verification</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT & CONTACT -->
+    <section id="support" style="margin: 50px 0; text-align: center;">
+      <h2 class="section-title" style="justify-content: center;"><i class="fas fa-headphones"></i> 24/7 support</h2>
+      <div class="support-icon">
+        <a href="#" onclick="alert('WhatsApp demo: 01865467586'); return false;"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" onclick="alert('Telegram demo: 01865467586'); return false;"><i class="fab fa-telegram"></i></a>
+        <a href="#" onclick="alert('Call demo: 01865467586'); return false;"><i class="fas fa-phone-alt"></i></a>
+      </div>
+      <p style="margin-top: 25px; font-size: 1.3rem;"><i class="fas fa-mobile-alt"></i> 01865467586 (WhatsApp & Telegram)</p>
+    </section>
+
+    <!-- ADMIN PANEL (hidden, click to show) -->
+    <div style="text-align: right; margin: 20px 0;">
+      <button id="adminToggleBtn" class="btn btn-outline" style="border-color: #3b82f6; color:#3b82f6;"><i class="fas fa-lock"></i> Admin</button>
+    </div>
+    <div id="adminPanel" class="admin-section">
+      <h2 style="color: var(--gold); margin-bottom: 20px;"><i class="fas fa-user-shield"></i> admin dashboard (simulated)</h2>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px;">
+        <div style="background:#202632; padding:20px; border-radius:30px; flex:1;"><i class="fas fa-dollar-sign"></i> Total sellers: <span id="totalSellers">3</span></div>
+        <div style="background:#202632; padding:20px; border-radius:30px; flex:1;"><i class="fas fa-clock"></i> Pending deposits: 5</div>
+        <div style="background:#202632; padding:20px; border-radius:30px; flex:1;"><i class="fas fa-users"></i> Pending seller apps: 2</div>
+      </div>
+      <p class="note"><i class="fas fa-database"></i> This is a demo admin panel. Real backend stores all seller/buyer data.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 axcrypto — secure crypto trading. All seller contracts verified.</p>
+    <p style="font-size:0.8rem;">📞 contract seller line: 01865467486</p>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2 style="margin-bottom: 20px;"><i class="fas fa-right-to-bracket"></i> welcome back</h2>
+      <form id="loginForm">
+        <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+        <div class="form-group"><input type="password" name="password" placeholder="Password" required></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Login</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="google-btn" onclick="alert('Google login demo'); closeModal();"><i class="fab fa-google"></i> Continue with Google</button>
+      <p style="text-align: center; margin-top: 20px;">No account? <a href="#" style="color:var(--gold);" onclick="switchRegister(); return false;">Register</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2 style="margin-bottom: 20px;"><i class="fas fa-user-plus"></i> join axcrypto</h2>
+      <form id="registerForm">
+        <div class="form-group"><input type="text" name="fullname" placeholder="Full name" required></div>
+        <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+        <div class="form-group"><input type="password" name="password" placeholder="Password" required></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Register</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="google-btn" onclick="alert('Google signup demo'); closeModal();"><i class="fab fa-google"></i> Sign up with Google</button>
+      <p style="text-align: center; margin-top: 20px;">Already have an account? <a href="#" style="color:var(--gold);" onclick="switchLogin(); return false;">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    // ---------- MODAL CONTROL ----------
+    const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
+
+    document.getElementById('loginBtn').addEventListener('click', ()=> loginModal.classList.add('active'));
+    document.getElementById('registerBtn').addEventListener('click', ()=> registerModal.classList.add('active'));
+
+    window.closeModal = function() {
+      loginModal.classList.remove('active');
+      registerModal.classList.remove('active');
+    };
+    window.switchRegister = function() {
+      loginModal.classList.remove('active');
+      registerModal.classList.add('active');
+    };
+    window.switchLogin = function() {
+      registerModal.classList.remove('active');
+      loginModal.classList.add('active');
+    };
+    window.onclick = function(e) {
+      if (e.target.classList.contains('modal')) closeModal();
+    };
+
+    // ---------- LOAD SELLERS FROM DATABASE ----------
+    let sellers = []; // will hold fetched sellers
+
+    function loadSellers() {
+      fetch('get_sellers.php')
+        .then(res => res.json())
+        .then(data => {
+          sellers = data;
+          renderSellerCards();
+          populateSellerSelect();
+        })
+        .catch(err => console.error('Error loading sellers:', err));
+    }
+
+    function renderSellerCards() {
+      const grid = document.getElementById('sellerGrid');
+      grid.innerHTML = '';
+      sellers.forEach(s => {
+        const methods = s.methods.split(',').map(m => `<span class="payment-tag"><i class="fas fa-money-bill"></i> ${m}</span>`).join('');
+        const card = `
+          <div class="seller-card">
+            <h4><span class="verified-badge"><i class="fas fa-check-circle"></i> verified</span></h4>
+            <p><i class="fas fa-phone-alt"></i> <span class="phone-number">${s.phone}</span></p>
+            <div>${methods}</div>
+          </div>
+        `;
+        grid.innerHTML += card;
+      });
+    }
+
+    function populateSellerSelect() {
+      const select = document.getElementById('sellerSelect');
+      select.innerHTML = '';
+      sellers.forEach((s, index) => {
+        const option = document.createElement('option');
+        option.value = s.phone;
+        option.text = `${s.phone} (${s.methods.replace(/,/g, ' + ')})`;
+        select.appendChild(option);
+      });
+      // Trigger initial update
+      updateSellerUI();
+    }
+
+    // Update payment methods and displayed number when seller changes
+    function updateSellerUI() {
+      const select = document.getElementById('sellerSelect');
+      const selectedPhone = select.value;
+      const seller = sellers.find(s => s.phone === selectedPhone);
+      if (!seller) return;
+
+      document.getElementById('sellerNumberDisplay').value = seller.phone;
+      document.getElementById('refNumber').placeholder = `Reference: ${seller.phone}`;
+
+      const methods = seller.methods.split(',');
+      const container = document.getElementById('paymentMethodsContainer');
+      container.innerHTML = '';
+      methods.forEach(m => {
+        const label = document.createElement('label');
+        label.style.cssText = 'display:flex; align-items:center; gap:6px; background:#2a3340; padding:8px 18px; border-radius:40px;';
+        label.innerHTML = `<input type="radio" name="payment_method" value="${m}" checked> ${m}`;
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById('sellerSelect').addEventListener('change', updateSellerUI);
+
+    // BDT calculation
+    document.getElementById('usdAmount').addEventListener('input', function() {
+      let usd = parseFloat(this.value) || 10;
+      if (usd < 10) usd = 10;
+      document.getElementById('bdtEquivalent').innerText = usd * 130;
+    });
+
+    // ---------- AJAX FORM SUBMISSIONS ----------
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch('login.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(data => {
+          if (data === 'success') {
+            alert('Login successful');
+            closeModal();
+            location.reload(); // or update UI to show logged in state
+          } else {
+            alert('Login failed: ' + data);
+          }
+        });
+    });
+
+    // Register
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch('register.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(data => {
+          if (data === 'success') {
+            alert('Registration successful. You are now logged in.');
+            closeModal();
+            location.reload();
+          } else {
+            alert('Registration failed: ' + data);
+          }
+        });
+    });
+
+    // Buy order
+    document.getElementById('buyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      // Add the BDT amount (calculated)
+      const usd = parseFloat(document.getElementById('usdAmount').value) || 10;
+      formData.append('bdt_amount', usd * 130);
+      fetch('submit_order.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(data => {
+          if (data === 'success') {
+            alert('Order submitted! Await admin approval.');
+            this.reset();
+            // Reset to default values
+            document.getElementById('usdAmount').value = 20;
+            document.getElementById('bdtEquivalent').innerText = 2600;
+          } else {
+            alert('Error: ' + data);
+          }
+        });
+    });
+
+    // Seller application
+    document.getElementById('sellerApplicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch('apply_seller.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(data => {
+          if (data === 'success') {
+            alert('Application submitted. Admin will contact you.');
+            this.reset();
+          } else {
+            alert('Error: ' + data);
+          }
+        });
+    });
+
+    // Admin panel toggle (simple password)
+    document.getElementById('adminToggleBtn').addEventListener('click', ()=>{
+      const pwd = prompt('Enter admin password (demo: 123)');
+      if (pwd === '123') {
+        document.getElementById('adminPanel').classList.toggle('show');
+      } else {
+        alert('Wrong password');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const id = this.getAttribute('href');
+        if(id !== '#') document.querySelector(id)?.scrollIntoView({behavior: 'smooth'});
+      });
+    });
+
+    // Initialise
+    loadSellers();
+    document.getElementById('usdAmount').dispatchEvent(new Event('input'));
+  </script>
+</body>
+</html>
